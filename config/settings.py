@@ -41,8 +41,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # PostgreSQL specific fields (ArrayField etc.)
+    'django.contrib.postgres',
+    # Third-party
+    'rest_framework',
     # Local apps
     'my_app',
+    'knowledge_base',
+    'api',
 ]
 
 MIDDLEWARE = [
@@ -86,6 +92,9 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
+        'OPTIONS': {
+            'connect_timeout': 10,
+        },
     }
 }
 
