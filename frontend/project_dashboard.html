@@ -6,6 +6,7 @@
 <title>EX-CDI — Project Overview</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/project_dashboard.css">
+<link rel="stylesheet" href="static/css/integrations.css">
 <link rel="stylesheet" href="static/css/solution_chat.css">
 </head>
 <body>
@@ -30,11 +31,77 @@
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div class="main">
   <div class="topbar"><div><div class="page-title">Project Overview</div><div class="page-sub" id="topbarSub">Loading workspace...</div></div><div class="topbar-stats" id="topbarStats"></div></div>
-  <div class="content">
+  <div class="content" id="overviewContent">
     <div class="project-goal-banner" id="projectGoalBanner"></div>
     <div class="timeline-wrap" id="timelineWrap"><div class="timeline-label">Project Timeline — ONBOARD</div><div class="timeline" id="timeline"></div></div>
     <div class="content-row">
       <div class="detail-panel" id="detailPanel"></div>
+    </div>
+  </div>
+  <div class="content ig-content" id="integrationsContent" style="display:none">
+    <div class="ig-cards" id="igCards">
+      <div class="ig-card" data-source="jira">
+        <div class="ig-card-header">
+          <div class="ig-card-icon jira"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="ig-card-title">Jira</div><div class="ig-card-subtitle">Project Management</div></div>
+          <div class="ig-card-status connected"><span class="ig-status-dot"></span>Connected</div>
+        </div>
+        <div class="ig-card-stats">
+          <div class="ig-stat"><span class="ig-stat-num" id="jiraTotalTickets">—</span><span class="ig-stat-label">Tickets</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="jiraCompleted">—</span><span class="ig-stat-label">Completed</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="jiraInProgress">—</span><span class="ig-stat-label">In Progress</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="jiraBlockers">—</span><span class="ig-stat-label">Blockers</span></div>
+        </div>
+        <div class="ig-card-actions">
+          <a class="ig-action-btn primary" id="jiraDashboardLink" href="#" target="_blank">Open Jira Dashboard</a>
+          <button class="ig-action-btn" onclick="showIgSection('jira')">View Tickets</button>
+        </div>
+      </div>
+      <div class="ig-card" data-source="confluence">
+        <div class="ig-card-header">
+          <div class="ig-card-icon confluence"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+          <div><div class="ig-card-title">Confluence</div><div class="ig-card-subtitle">Documentation</div></div>
+          <div class="ig-card-status connected"><span class="ig-status-dot"></span>Connected</div>
+        </div>
+        <div class="ig-card-stats">
+          <div class="ig-stat"><span class="ig-stat-num" id="confTotalPages">—</span><span class="ig-stat-label">Pages</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="confSpaces">—</span><span class="ig-stat-label">Spaces</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="confAuthors">—</span><span class="ig-stat-label">Authors</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="confLatest">—</span><span class="ig-stat-label">Last Updated</span></div>
+        </div>
+        <div class="ig-card-actions">
+          <a class="ig-action-btn primary" id="confluenceLink" href="#" target="_blank">Open Confluence</a>
+          <button class="ig-action-btn" onclick="showIgSection('confluence')">View Pages</button>
+        </div>
+      </div>
+      <div class="ig-card" data-source="github">
+        <div class="ig-card-header">
+          <div class="ig-card-icon github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+          <div><div class="ig-card-title">GitHub</div><div class="ig-card-subtitle">Version Control</div></div>
+          <div class="ig-card-status connected"><span class="ig-status-dot"></span>Connected</div>
+        </div>
+        <div class="ig-card-stats">
+          <div class="ig-stat"><span class="ig-stat-num" id="ghTotalCommits">—</span><span class="ig-stat-label">Commits</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="ghContributors">—</span><span class="ig-stat-label">Contributors</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="ghFilesChanged">—</span><span class="ig-stat-label">Files Changed</span></div>
+          <div class="ig-stat"><span class="ig-stat-num" id="ghLatest">—</span><span class="ig-stat-label">Last Commit</span></div>
+        </div>
+        <div class="ig-card-actions">
+          <a class="ig-action-btn primary" id="githubRepoLink" href="#" target="_blank">Open Repository</a>
+          <button class="ig-action-btn" onclick="showIgSection('github')">View Commits</button>
+        </div>
+      </div>
+    </div>
+    <div class="ig-detail-section" id="igDetailSection">
+      <div class="ig-detail-header">
+        <h3 class="ig-detail-title" id="igDetailTitle">Jira Tickets</h3>
+        <div class="ig-detail-controls">
+          <input class="ig-search" id="igSearch" type="text" placeholder="Search...">
+          <select class="ig-filter" id="igFilter"><option value="all">All</option></select>
+          <button class="ig-close-btn" onclick="hideIgSection()" title="Close">&times;</button>
+        </div>
+      </div>
+      <div class="ig-detail-body" id="igDetailBody"></div>
     </div>
   </div>
 </div>
